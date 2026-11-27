@@ -1,0 +1,39 @@
+package routes
+
+import (
+	"github.com/gin-gonic/gin"
+	"github.com/keyadaniel56/refuconnect/backend/internal/config"
+	"github.com/keyadaniel56/refuconnect/backend/internal/http/handlers"
+	"github.com/keyadaniel56/refuconnect/backend/internal/http/middleware"
+)
+
+func Register(r *gin.Engine, cfg *config.Config) {
+	r.Use(gin.Logger(), gin.Recovery(), middleware.CORS(cfg.CORSAllowedOrigins))
+
+	health := handlers.NewHealthHandler(cfg)
+	auth := handlers.NewAuthHandler()
+	listings := handlers.NewListingsHandler()
+
+	r.GET("/healthz", health.Healthz)
+	r.GET("/readyz", health.Readyz)
+
+	v1 := r.Group("/api/v1")
+	{
+		v1.GET("/meta/bootstrap", health.Bootstrap)
+
+		authGroup := v1.Group("/auth")
+		{
+			authGroup.POST("/register", auth.Register)
+			authGroup.POST("/login", auth.Login)
+		}
+
+		v1.GET("/me", auth.Me)
+
+		v1.GET("/services", listings.ListServices)
+		v1.GET("/services/:id", listings.GetService)
+		v1.GET("/opportunities", listings.ListOpportunities)
+		v1.GET("/opportunities/:id", listings.GetOpportunity)
+		v1.GET("/education", listings.ListEducation)
+		v1.GET("/education/:id", listings.GetEducation)
+	}
+}
