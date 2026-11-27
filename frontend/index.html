@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <title>RefuConnect — Verified Support & Opportunities</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="./assets/css/app.css"/>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased">
+  <header class="fixed top-0 inset-x-0 z-50 glass-nav border-b border-outline-variant/30 pt-safe">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-2 min-h-[44px]" aria-label="RefuConnect home">
+        <div class="w-9 h-9 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1">hub</span>
+        </div>
+        <div class="leading-none">
+          <div class="font-headline-sm text-primary">RefuConnect</div>
+          <div class="text-[11px] text-on-surface-variant font-semibold tracking-wide">Verified. Dignified. Connected.</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-1 text-label-lg text-on-surface-variant">
+        <a href="#pillars" class="px-3 py-2 rounded-lg hover:bg-surface-container">Pillars</a>
+        <a href="#how-it-works" class="px-3 py-2 rounded-lg hover:bg-surface-container">How it works</a>
+        <a href="#impact" class="px-3 py-2 rounded-lg hover:bg-surface-container">Impact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <div class="relative hidden sm:block">
+          <button id="langMenuBtn" type="button" class="min-h-[44px] px-3 rounded-full bg-surface-container text-on-surface font-label-md flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px] text-primary">translate</span>
+            <span id="activeLangLabel">ENG</span>
+            <span class="material-symbols-outlined text-[16px]">expand_more</span>
+          </button>
+          <div id="langDropdown" class="hidden absolute right-0 mt-2 w-40 bg-surface-container-lowest rounded-xl shadow-md border border-outline-variant/30 py-1.5 z-20">
+            <button data-lang-code="ENG" class="w-full text-left px-3 py-2.5 text-label-md hover:bg-surface-container-low">English</button>
+            <button data-lang-code="SWA" class="w-full text-left px-3 py-2.5 text-label-md hover:bg-surface-container-low">Kiswahili</button>
+            <button data-lang-code="SOM" class="w-full text-left px-3 py-2.5 text-label-md hover:bg-surface-container-low">Somali</button>
+            <button data-lang-code="ORM" class="w-full text-left px-3 py-2.5 text-label-md hover:bg-surface-container-low">Oromo</button>
+            <button data-lang-code="ARA" class="w-full text-left px-3 py-2.5 text-label-md hover:bg-surface-container-low">Arabic</button>
+          </div>
+        </div>
+        <a href="./auth.html" class="min-h-[44px] px-4 inline-flex items-center justify-center rounded-xl bg-primary text-on-primary font-label-lg shadow-sm hover:bg-primary-container transition-colors">Get Started</a>
+        <button id="mobileMenuBtn" class="md:hidden min-h-[44px] min-w-[44px] rounded-xl bg-surface-container text-on-surface flex items-center justify-center" aria-label="Open menu"><span class="material-symbols-outlined">menu</span></button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-outline-variant/30 bg-surface/95 px-4 py-3">
+      <div class="flex flex-col gap-1 text-label-lg">
+        <a href="#pillars" class="px-3 py-2 rounded-lg hover:bg-surface-container">Pillars</a>
+        <a href="#how-it-works" class="px-3 py-2 rounded-lg hover:bg-surface-container">How it works</a>
+        <a href="#impact" class="px-3 py-2 rounded-lg hover:bg-surface-container">Impact</a>
+        <a href="./auth.html" class="px-3 py-2 rounded-lg text-primary font-semibold">Create account / Sign in</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-16">
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 hero-grid opacity-60"></div>
+      <div class="absolute -top-24 -right-24 w-72 h-72 bg-primary-fixed/50 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-24 -left-16 w-72 h-72 bg-secondary-fixed/50 rounded-full blur-3xl"></div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 lg:py-24">
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant/40 text-label-md text-primary shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+              Built for low-bandwidth environments
+            </div>
+            <h1 class="mt-5 font-display text-[36px] leading-[44px] sm:text-[48px] sm:leading-[56px] tracking-[-0.03em] text-on-surface">
+              One trusted digital gateway for <span class="text-primary">verified support</span> and <span class="text-secondary">decent work</span>.
+            </h1>
+            <p class="mt-4 text-body-lg text-on-surface-variant max-w-xl">
+              RefuConnect helps refugees and host communities in Kakuma and Kalobeyei find verified services, real opportunities, and safe support — without scams, hidden fees, or confusing systems.
+            </p>
+            <div class="mt-7 flex flex-col sm:flex-row gap-3">
+              <a href="./auth.html" class="min-h-[48px] px-6 rounded-xl bg-primary text-on-primary font-label-lg inline-flex items-center justify-center gap-2 shadow-sm hover:bg-primary-container transition-colors">
+                Create your profile
+                <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+              </a>
+              <a href="#pillars" class="min-h-[48px] px-6 rounded-xl bg-surface-container-lowest border border-outline-variant/50 text-on-surface font-label-lg inline-flex items-center justify-center gap-2 hover:bg-surface-container-low transition-colors">
+                Explore how it works
+              </a>
+            </div>
+            <div class="mt-7 grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-xl">
+              <div class="bg-surface-container-lowest/80 border border-outline-variant/30 rounded-xl p-3">
+                <div class="text-primary font-headline-sm">100% Free</div>
+                <div class="text-body-sm text-on-surface-variant">Hakuna malipo for users</div>
+              </div>
+              <div class="bg-surface-container-lowest/80 border border-outline-variant/30 rounded-xl p-3">
+                <div class="text-primary font-headline-sm">Verified</div>
+                <div class="text-body-sm text-on-surface-variant">Vetted NGOs & employers</div>
+              </div>
+              <div class="bg-surface-container-lowest/80 border border-outline-variant/30 rounded-xl p-3 col-span-2 sm:col-span-1">
+                <div class="text-primary font-headline-sm">Multilingual</div>
+                <div class="text-body-sm text-on-surface-variant">English, Kiswahili, Somali, Oromo, Arabic</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/40 shadow-[0_10px_30px_-10px_rgba(19,27,46,0.18)] p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-3 pb-4 border-b border-outline-variant/30">
+                <div>
+                  <div class="font-label-sm text-primary uppercase tracking-wider">Live opportunity feed</div>
+                  <div class="font-headline-md text-on-surface mt-1">Trusted near Kakuma 2</div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed/40 text-on-primary-fixed font-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Cached
+                </span>
+              </div>
+              <div class="mt-4 space-y-3">
+                <article class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/20">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#ecfdf5] text-[#047857] font-label-sm mb-2"><span class="material-symbols-outlined text-[14px]">verified_user</span>Verified NGO · Zero Fee</div>
+                      <h3 class="font-headline-sm text-on-surface">HIAS Legal Protection Clinic</h3>
+                      <p class="text-body-sm text-on-surface-variant mt-1">Documentation guidance and psychosocial support in Kakuma 1.</p>
+                    </div>
+                    <span class="material-symbols-outlined text-primary">gavel</span>
+                  </div>
+                </article>
+                <article class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/20">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-fixed/60 text-on-secondary-container font-label-sm mb-2"><span class="material-symbols-outlined text-[14px]">work</span>Vetted Employer</div>
+                      <h3 class="font-headline-sm text-on-surface">Digital Data Annotator</h3>
+                      <p class="text-body-sm text-on-surface-variant mt-1">Remote-friendly role with fair-pay verification and RefuConnect CV.</p>
+                    </div>
+                    <span class="material-symbols-outlined text-secondary">payments</span>
+                  </div>
+                </article>
+                <article class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/20">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed/50 text-on-tertiary-fixed-variant font-label-sm mb-2"><span class="material-symbols-outlined text-[14px]">school</span>Scholarship</div>
+                      <h3 class="font-headline-sm text-on-surface">DAFI Tertiary Scholarship</h3>
+                      <p class="text-body-sm text-on-surface-variant mt-1">Accredited pathway with eligibility checks and deadline alerts.</p>
+                    </div>
+                    <span class="material-symbols-outlined text-tertiary">calendar_clock</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pillars" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+      <div class="max-w-2xl">
+        <p class="font-label-sm uppercase tracking-[0.08em] text-primary">Core architecture</p>
+        <h2 class="mt-2 font-headline-lg sm:text-[32px] sm:leading-[40px] text-on-surface">Three pillars of empowerment</h2>
+        <p class="mt-3 text-body-lg text-on-surface-variant">Designed around real barriers faced by displaced people: misinformation, fragmented aid, and exclusion from economic opportunity.</p>
+      </div>
+      <div class="mt-8 grid md:grid-cols-3 gap-4">
+        <article class="bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant/30 shadow-sm">
+          <div class="w-12 h-12 rounded-xl bg-primary-fixed/45 text-primary flex items-center justify-center"><span class="material-symbols-outlined">verified_user</span></div>
+          <h3 class="mt-4 font-headline-md text-on-surface">Verified Services</h3>
+          <p class="mt-2 text-body-md text-on-surface-variant">Find vetted legal aid, healthcare, education pathways, and humanitarian support with clear verification and zero-fee signals.</p>
+          <ul class="mt-4 space-y-2 text-body-sm text-on-surface">
+            <li class="flex gap-2"><span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>Vetted asylum & documentation guidance</li>
+            <li class="flex gap-2"><span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>Real-time clinic and service locations</li>
+            <li class="flex gap-2"><span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>Multilingual, accessible interface</li>
+          </ul>
+        </article>
+        <article class="bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant/30 shadow-sm">
+          <div class="w-12 h-12 rounded-xl bg-secondary-fixed/55 text-on-secondary-container flex items-center justify-center"><span class="material-symbols-outlined">work</span></div>
+          <h3 class="mt-4 font-headline-md text-on-surface">Economic Opportunities</h3>
+          <p class="mt-2 text-body-md text-on-surface-variant">Connect to fair-pay jobs, grants, and skill-building pathways from vetted employers and partners.</p>
+          <ul class="mt-4 space-y-2 text-body-sm text-on-surface">
+            <li class="flex gap-2"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Vetted local and remote job listings</li>
+            <li class="flex gap-2"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Digital credentials & RefuConnect CV</li>
+            <li class="flex gap-2"><span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>Micro-enterprise grants and support</li>
+          </ul>
+        </article>
+        <article class="bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant/30 shadow-sm">
+          <div class="w-12 h-12 rounded-xl bg-tertiary-fixed/55 text-tertiary flex items-center justify-center"><span class="material-symbols-outlined">groups</span></div>
+          <h3 class="mt-4 font-headline-md text-on-surface">Community & Support</h3>
+          <p class="mt-2 text-body-md text-on-surface-variant">Build confidence through peer mentorship, mental wellness support, safe reporting, and offline-aware access.</p>
+          <ul class="mt-4 space-y-2 text-body-sm text-on-surface">
+            <li class="flex gap-2"><span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>Peer mentorship and community guidance</li>
+            <li class="flex gap-2"><span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>Confidential wellness and safe reporting</li>
+            <li class="flex gap-2"><span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>USSD/SMS alerts for no-data access</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="bg-surface-container-low/60 border-y border-outline-variant/20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+        <div class="max-w-2xl">
+          <p class="font-label-sm uppercase tracking-[0.08em] text-primary">How RefuConnect works</p>
+          <h2 class="mt-2 font-headline-lg sm:text-[32px] sm:leading-[40px] text-on-surface">Trust built into every step</h2>
+        </div>
+        <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/25">
+            <div class="w-9 h-9 rounded-full bg-primary text-on-primary font-label-lg flex items-center justify-center">1</div>
+            <h3 class="mt-3 font-headline-sm">Partner Vetting</h3>
+            <p class="mt-1 text-body-sm text-on-surface-variant">NGOs and employers pass strict verification before publishing listings.</p>
+          </div>
+          <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/25">
+            <div class="w-9 h-9 rounded-full bg-primary text-on-primary font-label-lg flex items-center justify-center">2</div>
+            <h3 class="mt-3 font-headline-sm">Lightweight Onboarding</h3>
+            <p class="mt-1 text-body-sm text-on-surface-variant">Privacy-first registration via mobile, with anonymous browsing available.</p>
+          </div>
+          <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/25">
+            <div class="w-9 h-9 rounded-full bg-primary text-on-primary font-label-lg flex items-center justify-center">3</div>
+            <h3 class="mt-3 font-headline-sm">Smart Matching</h3>
+            <p class="mt-1 text-body-sm text-on-surface-variant">Localized services and opportunities matched to skills, location, and needs.</p>
+          </div>
+          <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/25">
+            <div class="w-9 h-9 rounded-full bg-primary text-on-primary font-label-lg flex items-center justify-center">4</div>
+            <h3 class="mt-3 font-headline-sm">Verified Delivery</h3>
+            <p class="mt-1 text-body-sm text-on-surface-variant">Direct service booking, safe reporting, and secure delivery pathways.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+      <div class="bg-primary rounded-2xl p-6 sm:p-8 text-on-primary relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-primary-container/40 blur-2xl"></div>
+        <div class="relative grid lg:grid-cols-2 gap-8 items-end">
+          <div>
+            <p class="font-label-sm uppercase tracking-[0.08em] text-primary-fixed">Projected year-one impact</p>
+            <h2 class="mt-2 font-headline-lg sm:text-[32px] sm:leading-[40px]">Building dignity through verified connection</h2>
+            <p class="mt-3 text-body-lg text-on-primary/90 max-w-xl">RefuConnect scales trusted access to aid and livelihoods by connecting displaced talent with vetted partners and transparent opportunities.</p>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-on-primary/10 rounded-xl p-4 border border-on-primary/10">
+              <div class="font-display text-[28px] leading-none sm:text-[32px]">50k+</div>
+              <div class="mt-2 text-body-sm text-on-primary/85">Refugees connected to verified aid</div>
+            </div>
+            <div class="bg-on-primary/10 rounded-xl p-4 border border-on-primary/10">
+              <div class="font-display text-[28px] leading-none sm:text-[32px]">120+</div>
+              <div class="mt-2 text-body-sm text-on-primary/85">Vetted NGOs and hiring partners</div>
+            </div>
+            <div class="bg-on-primary/10 rounded-xl p-4 border border-on-primary/10">
+              <div class="font-display text-[28px] leading-none sm:text-[32px]">3.5x</div>
+              <div class="mt-2 text-body-sm text-on-primary/85">Faster placement into decent work</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+      <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+        <div>
+          <h2 class="font-headline-lg text-on-surface">Ready to find verified support?</h2>
+          <p class="mt-2 text-body-lg text-on-surface-variant">Create a lightweight profile to get opportunities matched to your location, language, and goals.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="./auth.html" class="min-h-[48px] px-6 rounded-xl bg-primary text-on-primary font-label-lg inline-flex items-center justify-center gap-2">Get started <span class="material-symbols-outlined text-[20px]">arrow_forward</span></a>
+          <a href="./auth.html#browse" class="min-h-[48px] px-6 rounded-xl bg-surface-container text-on-surface font-label-lg inline-flex items-center justify-center">Browse anonymously</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-outline-variant/30 bg-surface-container-low/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1">hub</span></div>
+        <div>
+          <div class="font-label-lg text-on-surface">RefuConnect</div>
+          <div class="text-body-sm text-on-surface-variant">Connecting refugees to verified services, opportunities, and support.</div>
+        </div>
+      </div>
+      <div class="text-body-sm text-on-surface-variant">© 2026 RefuConnect · Built with dignity, clarity, and trust.</div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>
