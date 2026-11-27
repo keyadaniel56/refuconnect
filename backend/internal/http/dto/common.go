@@ -13,8 +13,8 @@ type HealthResponse struct {
 }
 
 type BootstrapResponse struct {
-	Languages []string          `json:"languages"`
-	Locations []string          `json:"locations"`
+	Languages  []string            `json:"languages"`
+	Locations  []string            `json:"locations"`
 	Categories map[string][]string `json:"categories"`
-	Features  map[string]bool   `json:"features"`
+	Features   map[string]bool     `json:"features"`
 }

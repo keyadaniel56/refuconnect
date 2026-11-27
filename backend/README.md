@@ -42,3 +42,16 @@ Go + Gin + Gorm + PostgreSQL API scaffold for RefuConnect.
 
 - The API currently auto-migrates domain models on startup when DB is available.
 - Auth/listing detail endpoints return scaffold responses until services/repositories are implemented.
+
+## Frontend
+
+The API also serves the static frontend from `FRONTEND_DIR` (default `../frontend` when run from `backend/`).
+- `GET /` -> `index.html`
+- `GET /auth.html`, `/services.html`, etc.
+- `GET /assets/*` and `/manifest.webmanifest`
+
+Run from `backend/`:
+```bash
+make run
+```
+Then open `http://localhost:8080/`.

@@ -14,6 +14,7 @@ type Config struct {
 	AppPort            string
 	AppHost            string
 	CORSAllowedOrigins []string
+	FrontendDir        string
 
 	DBHost     string
 	DBPort     string
@@ -23,9 +24,9 @@ type Config struct {
 	DBSSLMode  string
 	DBTimezone string
 
-	JWTSecret            string
-	JWTAccessTTLMinutes  int
-	JWTRefreshTTLHours   int
+	JWTSecret           string
+	JWTAccessTTLMinutes int
+	JWTRefreshTTLHours  int
 }
 
 func Load() (*Config, error) {
@@ -37,6 +38,7 @@ func Load() (*Config, error) {
 		AppPort:            getEnv("APP_PORT", "8080"),
 		AppHost:            getEnv("APP_HOST", "0.0.0.0"),
 		CORSAllowedOrigins: splitAndTrim(getEnv("CORS_ALLOWED_ORIGINS", "http://localhost:3000")),
+		FrontendDir:        getEnv("FRONTEND_DIR", "../frontend"),
 
 		DBHost:     getEnv("DB_HOST", "localhost"),
 		DBPort:     getEnv("DB_PORT", "5432"),

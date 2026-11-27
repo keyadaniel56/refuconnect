@@ -1,6 +1,9 @@
 package routes
 
 import (
+	"os"
+	"path/filepath"
+
 	"github.com/gin-gonic/gin"
 	"github.com/keyadaniel56/refuconnect/backend/internal/config"
 	"github.com/keyadaniel56/refuconnect/backend/internal/http/handlers"
@@ -35,5 +38,45 @@ func Register(r *gin.Engine, cfg *config.Config) {
 		v1.GET("/opportunities/:id", listings.GetOpportunity)
 		v1.GET("/education", listings.ListEducation)
 		v1.GET("/education/:id", listings.GetEducation)
+	}
+
+	registerFrontend(r, cfg.FrontendDir)
+}
+
+func registerFrontend(r *gin.Engine, frontendDir string) {
+	if frontendDir == "" {
+		return
+	}
+	if info, err := os.Stat(frontendDir); err != nil || !info.IsDir() {
+		return
+	}
+
+	assetsDir := filepath.Join(frontendDir, "assets")
+	if info, err := os.Stat(assetsDir); err == nil && info.IsDir() {
+		r.Static("/assets", assetsDir)
+	}
+	manifest := filepath.Join(frontendDir, "manifest.webmanifest")
+	if _, err := os.Stat(manifest); err == nil {
+		r.StaticFile("/manifest.webmanifest", manifest)
+	}
+
+	htmlFiles, err := filepath.Glob(filepath.Join(frontendDir, "*.html"))
+	if err == nil {
+		for _, f := range htmlFiles {
+			base := filepath.Base(f)
+			route := "/" + base
+			filePath := f
+			r.StaticFile(route, filePath)
+			if base == "index.html" {
+				r.StaticFile("/", filePath)
+			}
+		}
+	}
+
+	indexPath := filepath.Join(frontendDir, "index.html")
+	if _, err := os.Stat(indexPath); err == nil {
+		r.NoRoute(func(c *gin.Context) {
+			c.File(indexPath)
+		})
 	}
 }
