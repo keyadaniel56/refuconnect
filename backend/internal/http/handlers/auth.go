@@ -21,7 +21,9 @@ type AuthHandler struct {
 	cfg *config.Config
 }
 
-func NewAuthHandler(db *gorm.DB, cfg *config.Config) *AuthHandler { return &AuthHandler{db: db, cfg: cfg} }
+func NewAuthHandler(db *gorm.DB, cfg *config.Config) *AuthHandler {
+	return &AuthHandler{db: db, cfg: cfg}
+}
 
 func (h *AuthHandler) Register(c *gin.Context) {
 	if h.db == nil {

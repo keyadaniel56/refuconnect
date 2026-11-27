@@ -111,6 +111,21 @@
 <input class="w-full bg-transparent font-body-md text-body-md text-on-surface focus:outline-none placeholder:text-outline" id="emailAddress" placeholder="name@example.org" type="email"/>
 </div>
 </div>
+<div class="flex flex-col gap-1.5" id="passwordBlock">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="passwordInput">Password (min 8 characters)</label>
+<div class="flex items-center h-12 bg-surface-container-low rounded-lg px-3 gap-2 focus-within:bg-surface-container-lowest focus-within:shadow-sm transition-all">
+<span class="material-symbols-outlined text-outline text-[18px]">lock</span>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface focus:outline-none placeholder:text-outline" id="passwordInput" placeholder="Create a password" type="password" minlength="8"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="displayName">Display name (optional)</label>
+<div class="flex items-center h-12 bg-surface-container-low rounded-lg px-3 gap-2 focus-within:bg-surface-container-lowest focus-within:shadow-sm transition-all">
+<span class="material-symbols-outlined text-outline text-[18px]">person</span>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface focus:outline-none placeholder:text-outline" id="displayName" placeholder="How should we call you?" type="text"/>
+</div>
+</div>
+<p id="authStatus" class="hidden font-body-sm text-body-sm rounded-lg p-3"></p>
 <!-- Skip / Anonymous Mode Link -->
 <a href="/index#pillars" class="w-full py-1.5 text-center font-label-md text-label-md text-primary hover:text-primary-container transition-colors flex items-center justify-center gap-1">
 <span class="material-symbols-outlined text-[16px]">visibility_off</span>
@@ -314,10 +329,19 @@
 <span>Complete Setup &amp; Explore Opportunities</span>
 <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
 </button>
-<a href="/index#pillars" class="w-full h-11 rounded-xl bg-transparent text-primary hover:bg-surface-container font-label-md text-label-md flex items-center justify-center gap-1 transition-colors">
+<a href="/#pillars" class="w-full h-11 rounded-xl bg-transparent text-primary hover:bg-surface-container font-label-md text-label-md flex items-center justify-center gap-1 transition-colors">
 <span>Skip for now (Browse Services Directly)</span>
 </a>
+<p class="text-center font-body-sm text-on-surface-variant">Already have an account? <button type="button" id="showLoginBtn" class="text-primary font-semibold">Sign in</button></p>
 </div>
+
+<section id="loginSection" class="hidden bg-surface-container-lowest p-4 rounded-xl shadow-sm flex flex-col gap-3 mt-2">
+  <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">login</span><h2 class="font-headline-sm text-headline-sm text-on-surface">Sign in</h2></div>
+  <div class="flex flex-col gap-1.5"><label class="font-label-sm text-on-surface-variant" for="loginEmail">Email or phone</label><input id="loginEmail" class="h-12 bg-surface-container-low rounded-lg px-3 font-body-md focus:outline-none" placeholder="Email or phone number"/></div>
+  <div class="flex flex-col gap-1.5"><label class="font-label-sm text-on-surface-variant" for="loginPassword">Password</label><input id="loginPassword" type="password" class="h-12 bg-surface-container-low rounded-lg px-3 font-body-md focus:outline-none" placeholder="Password"/></div>
+  <p id="loginStatus" class="hidden font-body-sm rounded-lg p-3"></p>
+  <button id="loginBtn" type="button" class="w-full h-12 rounded-xl bg-primary text-on-primary font-label-lg flex items-center justify-center gap-2">Sign in</button>
+</section>
 </div>
 </div>
 <script>
@@ -419,14 +443,98 @@
     }
   }
 
-  // Button micro-delight feedback
-  document.getElementById('submitOnboardingBtn').addEventListener('click', function() {
-    this.classList.add('scale-95');
-    setTimeout(() => {
-      this.classList.remove('scale-95');
-      this.innerHTML = '<span class="material-symbols-outlined text-[20px]">check_circle</span> <span>Welcome to RefuConnect!</span>';
-      this.classList.replace('bg-primary', 'bg-primary-container');
-      setTimeout(() => { window.location.href = "/"; }, 700);
-    }, 180);
+  const authStatus = document.getElementById('authStatus');
+  function showAuthStatus(msg, ok=false) {
+    authStatus.textContent = msg;
+    authStatus.className = 'font-body-sm text-body-sm rounded-lg p-3 ' + (ok ? 'bg-primary-fixed/40 text-on-primary-fixed' : 'bg-error-container text-on-error-container');
+    authStatus.classList.remove('hidden');
+  }
+
+  function selectedRole() {
+    const r = document.querySelector('input[name="userRole"]:checked');
+    return r ? r.value : 'refugee';
+  }
+  function selectedLang() {
+    const active = document.querySelector('#prefLanguages .lang-pill.bg-primary-fixed\\/50 span');
+    const map = {'English':'en','Kiswahili':'sw','Somali (Soomaali)':'so','Oromo (Afaan Oromoo)':'om','Arabic (العربية)':'ar','French (Français)':'fr'};
+    return map[active?.textContent?.trim()] || 'en';
+  }
+
+  async function submitOnboarding() {
+    const btn = document.getElementById('submitOnboardingBtn');
+    const useEmail = !document.getElementById('emailInputBlock').classList.contains('hidden');
+    const email = document.getElementById('emailAddress').value.trim();
+    const phone = document.getElementById('phoneNumber').value.trim();
+    const password = document.getElementById('passwordInput').value;
+    const displayName = document.getElementById('displayName').value.trim();
+    const anonymous = !email && !phone;
+
+    if (!anonymous && password.length < 8) {
+      showAuthStatus('Password must be at least 8 characters.');
+      return;
+    }
+
+    const payload = {
+      role: selectedRole(),
+      phone: useEmail ? '' : phone,
+      email: useEmail ? email : '',
+      password: anonymous ? '' : password,
+      display_name: displayName,
+      preferred_language: selectedLang(),
+      anonymous: anonymous
+    };
+
+    btn.disabled = true;
+    btn.classList.add('opacity-70');
+    btn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span><span>Creating account...</span>';
+    try {
+      const res = await fetch('/api/v1/auth/register', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        const msg = data?.error?.message || 'Registration failed';
+        const details = data?.error?.details ? ` (${data.error.details})` : '';
+        throw new Error(msg + details);
+      }
+      if (data.data?.access_token) localStorage.setItem('rc_access_token', data.data.access_token);
+      if (data.data?.refresh_token) localStorage.setItem('rc_refresh_token', data.data.refresh_token);
+      if (data.data?.user) localStorage.setItem('rc_user', JSON.stringify(data.data.user));
+      showAuthStatus('Account created. Welcome to RefuConnect!', true);
+      btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">check_circle</span> <span>Welcome to RefuConnect!</span>';
+      btn.classList.remove('bg-primary');
+      btn.classList.add('bg-primary-container');
+      setTimeout(() => { window.location.href = '/services'; }, 700);
+    } catch (err) {
+      showAuthStatus(err.message || 'Could not connect to server.');
+      btn.disabled = false;
+      btn.classList.remove('opacity-70');
+      btn.innerHTML = '<span>Complete Setup &amp; Explore Opportunities</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span>';
+    }
+  }
+
+  document.getElementById('submitOnboardingBtn').addEventListener('click', submitOnboarding);
+  document.getElementById('showLoginBtn').addEventListener('click', () => document.getElementById('loginSection').classList.toggle('hidden'));
+  document.getElementById('loginBtn').addEventListener('click', async () => {
+    const btn = document.getElementById('loginBtn');
+    const status = document.getElementById('loginStatus');
+    const id = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const payload = id.includes('@') ? {email:id,password} : {phone:id,password};
+    status.className='hidden font-body-sm rounded-lg p-3';
+    btn.disabled=true; btn.textContent='Signing in...';
+    try {
+      const res = await fetch('/api/v1/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const data = await res.json();
+      if(!res.ok) throw new Error(data?.error?.message || 'Login failed');
+      if (data.data?.access_token) localStorage.setItem('rc_access_token', data.data.access_token);
+      if (data.data?.refresh_token) localStorage.setItem('rc_refresh_token', data.data.refresh_token);
+      if (data.data?.user) localStorage.setItem('rc_user', JSON.stringify(data.data.user));
+      status.textContent='Signed in successfully.'; status.className='font-body-sm rounded-lg p-3 bg-primary-fixed/40 text-on-primary-fixed';
+      setTimeout(()=>window.location.href='/services',500);
+    } catch(e){ status.textContent=e.message; status.className='font-body-sm rounded-lg p-3 bg-error-container text-on-error-container'; }
+    finally { btn.disabled=false; btn.textContent='Sign in'; }
   });
 </script></main></body></html>
