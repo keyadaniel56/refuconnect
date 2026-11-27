@@ -17,12 +17,12 @@
 <body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen">
 <header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
   <div class="h-20 px-margin-mobile flex items-center justify-between gap-space-sm">
-    <a href="./index.html" class="flex items-center gap-space-xs" aria-label="RefuConnect home">
+    <a href="/" class="flex items-center gap-space-xs" aria-label="RefuConnect home">
       <div class="h-8 w-8 rounded-lg bg-primary text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1">hub</span></div>
       <span class="font-headline-sm text-headline-sm text-primary leading-none">RefuConnect</span>
     </a>
     <div class="flex items-center gap-2">
-      <a href="./auth.html" class="min-h-[44px] px-3 inline-flex items-center rounded-full bg-surface-container text-on-surface font-label-sm"><span class="material-symbols-outlined text-[16px] mr-1">edit</span>Edit</a>
+      <a href="/auth" class="min-h-[44px] px-3 inline-flex items-center rounded-full bg-surface-container text-on-surface font-label-sm"><span class="material-symbols-outlined text-[16px] mr-1">edit</span>Edit</a>
       <button aria-label="Settings" class="min-h-[44px] min-w-[44px] rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center"><span class="material-symbols-outlined">settings</span></button>
     </div>
   </div>
@@ -56,8 +56,8 @@
     <section class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-outline-variant/20">
       <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-primary">bookmark</span><h2 class="font-headline-sm">Saved Items</h2></div>
       <div class="space-y-2">
-        <a href="./education.html" class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low"><div><div class="font-label-lg">DAFI Tertiary Scholarship</div><div class="font-body-sm text-on-surface-variant">Education · Deadline approaching</div></div><span class="material-symbols-outlined text-on-surface-variant">chevron_right</span></a>
-        <a href="./opportunities.html" class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low"><div><div class="font-label-lg">Digital Data Annotator</div><div class="font-body-sm text-on-surface-variant">Remote job · Vetted employer</div></div><span class="material-symbols-outlined text-on-surface-variant">chevron_right</span></a>
+        <a href="/education" class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low"><div><div class="font-label-lg">DAFI Tertiary Scholarship</div><div class="font-body-sm text-on-surface-variant">Education · Deadline approaching</div></div><span class="material-symbols-outlined text-on-surface-variant">chevron_right</span></a>
+        <a href="/opportunities" class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low"><div><div class="font-label-lg">Digital Data Annotator</div><div class="font-body-sm text-on-surface-variant">Remote job · Vetted employer</div></div><span class="material-symbols-outlined text-on-surface-variant">chevron_right</span></a>
       </div>
     </section>
 
@@ -82,8 +82,8 @@
       <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-primary">security</span><h2 class="font-headline-sm">Privacy & Account</h2></div>
       <p class="font-body-sm text-on-surface-variant">RefuConnect follows data minimization. You control what you share and can browse anonymously.</p>
       <div class="mt-3 flex flex-col gap-2">
-        <a href="./auth.html" class="min-h-[44px] px-4 rounded-lg bg-surface-container-low font-label-md flex items-center justify-between">Update profile <span class="material-symbols-outlined text-[18px]">chevron_right</span></a>
-        <a href="./community.html" class="min-h-[44px] px-4 rounded-lg bg-surface-container-low font-label-md flex items-center justify-between">Safe reporting <span class="material-symbols-outlined text-[18px]">chevron_right</span></a>
+        <a href="/auth" class="min-h-[44px] px-4 rounded-lg bg-surface-container-low font-label-md flex items-center justify-between">Update profile <span class="material-symbols-outlined text-[18px]">chevron_right</span></a>
+        <a href="/community" class="min-h-[44px] px-4 rounded-lg bg-surface-container-low font-label-md flex items-center justify-between">Safe reporting <span class="material-symbols-outlined text-[18px]">chevron_right</span></a>
       </div>
     </section>
   </div>
@@ -91,10 +91,10 @@
 
 <nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_10px_rgba(0,0,0,0.04)]">
   <div class="h-16 px-space-xs grid grid-cols-4 items-center">
-    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="./services.html"><span class="material-symbols-outlined text-[22px]">medical_services</span><span class="font-label-sm text-label-sm">Services</span></a>
-    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="./opportunities.html"><span class="material-symbols-outlined text-[22px]">work</span><span class="font-label-sm text-label-sm">Opportunities</span></a>
-    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="./education.html"><span class="material-symbols-outlined text-[22px]">school</span><span class="font-label-sm text-label-sm">Education</span></a>
-    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="./community.html"><span class="material-symbols-outlined text-[22px]">groups</span><span class="font-label-sm text-label-sm">Community</span></a>
+    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="/services"><span class="material-symbols-outlined text-[22px]">medical_services</span><span class="font-label-sm text-label-sm">Services</span></a>
+    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="/opportunities"><span class="material-symbols-outlined text-[22px]">work</span><span class="font-label-sm text-label-sm">Opportunities</span></a>
+    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="/education"><span class="material-symbols-outlined text-[22px]">school</span><span class="font-label-sm text-label-sm">Education</span></a>
+    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="/community"><span class="material-symbols-outlined text-[22px]">groups</span><span class="font-label-sm text-label-sm">Community</span></a>
   </div>
 </nav>
 </body>

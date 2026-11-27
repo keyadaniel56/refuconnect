@@ -3,6 +3,7 @@ package routes
 import (
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 	"github.com/keyadaniel56/refuconnect/backend/internal/config"
@@ -79,12 +80,18 @@ func registerFrontend(r *gin.Engine, frontendDir string) {
 	if err == nil {
 		for _, f := range htmlFiles {
 			base := filepath.Base(f)
-			route := "/" + base
 			filePath := f
-			r.StaticFile(route, filePath)
+			cleanPath := "/" + strings.TrimSuffix(base, ".html")
 			if base == "index.html" {
+				cleanPath = "/"
+				r.StaticFile("/index.html", filePath)
 				r.StaticFile("/", filePath)
+				continue
 			}
+			r.StaticFile(cleanPath, filePath)
+			r.GET("/"+base, func(target string) gin.HandlerFunc {
+				return func(c *gin.Context) { c.Redirect(301, target) }
+			}(cleanPath))
 		}
 	}
 
