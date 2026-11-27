@@ -11,6 +11,7 @@ import (
 )
 
 func Register(r *gin.Engine, cfg *config.Config) {
+	_ = r.SetTrustedProxies(nil)
 	r.Use(gin.Logger(), gin.Recovery(), middleware.CORS(cfg.CORSAllowedOrigins))
 
 	health := handlers.NewHealthHandler(cfg)
@@ -40,7 +41,21 @@ func Register(r *gin.Engine, cfg *config.Config) {
 		v1.GET("/education/:id", listings.GetEducation)
 	}
 
-	registerFrontend(r, cfg.FrontendDir)
+	registerFrontend(r, resolveFrontendDir(cfg.FrontendDir))
+}
+
+func resolveFrontendDir(configured string) string {
+	candidates := []string{configured, "frontend", "../frontend", "../../frontend", "../../../frontend"}
+	for _, c := range candidates {
+		if c == "" {
+			continue
+		}
+		index := filepath.Join(c, "index.html")
+		if info, err := os.Stat(index); err == nil && !info.IsDir() {
+			return c
+		}
+	}
+	return configured
 }
 
 func registerFrontend(r *gin.Engine, frontendDir string) {
