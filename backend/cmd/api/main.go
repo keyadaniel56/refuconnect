@@ -8,6 +8,7 @@ import (
 	"github.com/keyadaniel56/refuconnect/backend/internal/db"
 	"github.com/keyadaniel56/refuconnect/backend/internal/http/routes"
 	applogger "github.com/keyadaniel56/refuconnect/backend/pkg/logger"
+	"gorm.io/gorm"
 )
 
 func main() {
@@ -22,7 +23,8 @@ func main() {
 		gin.SetMode(gin.ReleaseMode)
 	}
 
-	database, err := db.Connect(cfg)
+	var database *gorm.DB
+	database, err = db.Connect(cfg)
 	if err != nil {
 		logger.Errorf("database connection failed: %v", err)
 		logger.Infof("starting API without DB connection; set DB_* env vars and ensure Postgres is running")
@@ -32,11 +34,10 @@ func main() {
 		} else {
 			logger.Infof("database connected and migrated")
 		}
-		_ = database
 	}
 
 	r := gin.New()
-	routes.Register(r, cfg)
+	routes.Register(r, cfg, database)
 
 	logger.Infof("starting %s on %s (%s)", cfg.AppName, cfg.HTTPAddr(), cfg.AppEnv)
 	if err := r.Run(cfg.HTTPAddr()); err != nil {

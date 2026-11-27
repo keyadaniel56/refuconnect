@@ -9,14 +9,15 @@ import (
 	"github.com/keyadaniel56/refuconnect/backend/internal/config"
 	"github.com/keyadaniel56/refuconnect/backend/internal/http/handlers"
 	"github.com/keyadaniel56/refuconnect/backend/internal/http/middleware"
+	"gorm.io/gorm"
 )
 
-func Register(r *gin.Engine, cfg *config.Config) {
+func Register(r *gin.Engine, cfg *config.Config, db *gorm.DB) {
 	_ = r.SetTrustedProxies(nil)
 	r.Use(gin.Logger(), gin.Recovery(), middleware.CORS(cfg.CORSAllowedOrigins))
 
 	health := handlers.NewHealthHandler(cfg)
-	auth := handlers.NewAuthHandler()
+	authHandler := handlers.NewAuthHandler(db, cfg)
 	listings := handlers.NewListingsHandler()
 
 	r.GET("/healthz", health.Healthz)
@@ -28,11 +29,11 @@ func Register(r *gin.Engine, cfg *config.Config) {
 
 		authGroup := v1.Group("/auth")
 		{
-			authGroup.POST("/register", auth.Register)
-			authGroup.POST("/login", auth.Login)
+			authGroup.POST("/register", authHandler.Register)
+			authGroup.POST("/login", authHandler.Login)
 		}
 
-		v1.GET("/me", auth.Me)
+		v1.GET("/me", middleware.AuthRequired(cfg.JWTSecret), authHandler.Me)
 
 		v1.GET("/services", listings.ListServices)
 		v1.GET("/services/:id", listings.GetService)
