@@ -61,7 +61,7 @@
 <span class="material-symbols-outlined text-[14px]">format_image_left</span>
 <span class="font-label-sm text-label-sm font-semibold">Zero-Barrier &amp; Privacy Safe</span>
 </div>
-<h1 class="font-headline-lg-mobile text-headline-lg-mobile pt-1">Welcome to RefuConnect</h1>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile pt-1" data-i18n="welcome">Welcome to RefuConnect</h1>
 <p class="font-body-sm text-body-sm text-on-primary/90 leading-snug">
           Your verified bridge to opportunities, education, and humanitarian services across Kakuma &amp; Kalobeyei. No physical paperwork required.
         </p>
@@ -243,23 +243,23 @@
         Opportunity summaries will appear translated into your preferred tongue.
       </p>
 <div class="grid grid-cols-2 gap-2" id="prefLanguages">
-<button class="lang-pill py-2.5 px-3 rounded-lg text-left font-label-md text-label-md flex items-center justify-between bg-primary-fixed/50 text-on-primary-fixed font-bold transition-all" onclick="selectPrefLang(this)" type="button">
+<button data-lang="en" class="lang-pill py-2.5 px-3 rounded-lg text-left font-label-md text-label-md flex items-center justify-between bg-primary-fixed/50 text-on-primary-fixed font-bold transition-all" onclick="selectPrefLang(this)" type="button">
 <span>English</span>
 <span class="material-symbols-outlined text-[16px] text-primary">done</span>
 </button>
-<button class="lang-pill py-2.5 px-3 rounded-lg text-left font-label-md text-label-md flex items-center justify-between bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" onclick="selectPrefLang(this)" type="button">
+<button data-lang="sw" class="lang-pill py-2.5 px-3 rounded-lg text-left font-label-md text-label-md flex items-center justify-between bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" onclick="selectPrefLang(this)" type="button">
 <span>Kiswahili</span>
 <span class="material-symbols-outlined text-[16px] text-primary hidden">done</span>
 </button>
-<button class="lang-pill py-2.5 px-3 rounded-lg text-left font-label-md text-label-md flex items-center justify-between bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" onclick="selectPrefLang(this)" type="button">
+<button data-lang="so" class="lang-pill py-2.5 px-3 rounded-lg text-left font-label-md text-label-md flex items-center justify-between bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" onclick="selectPrefLang(this)" type="button">
 <span>Somali (Soomaali)</span>
 <span class="material-symbols-outlined text-[16px] text-primary hidden">done</span>
 </button>
-<button class="lang-pill py-2.5 px-3 rounded-lg text-left font-label-md text-label-md flex items-center justify-between bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" onclick="selectPrefLang(this)" type="button">
+<button data-lang="om" class="lang-pill py-2.5 px-3 rounded-lg text-left font-label-md text-label-md flex items-center justify-between bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" onclick="selectPrefLang(this)" type="button">
 <span>Oromo (Afaan Oromoo)</span>
 <span class="material-symbols-outlined text-[16px] text-primary hidden">done</span>
 </button>
-<button class="lang-pill py-2.5 px-3 rounded-lg text-left font-label-md text-label-md flex items-center justify-between bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" onclick="selectPrefLang(this)" type="button">
+<button data-lang="ar" class="lang-pill py-2.5 px-3 rounded-lg text-left font-label-md text-label-md flex items-center justify-between bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" onclick="selectPrefLang(this)" type="button">
 <span>Arabic (العربية)</span>
 <span class="material-symbols-outlined text-[16px] text-primary hidden">done</span>
 </button>
@@ -326,7 +326,7 @@
 <!-- Call to Actions -->
 <div class="flex flex-col gap-2.5 pt-2">
 <button class="w-full h-12 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-transform" id="submitOnboardingBtn" type="button">
-<span>Complete Setup &amp; Explore Opportunities</span>
+<span data-i18n="register">Complete Setup &amp; Explore Opportunities</span>
 <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
 </button>
 <a href="/#pillars" class="w-full h-11 rounded-xl bg-transparent text-primary hover:bg-surface-container font-label-md text-label-md flex items-center justify-center gap-1 transition-colors">
@@ -336,11 +336,11 @@
 </div>
 
 <section id="loginSection" class="hidden bg-surface-container-lowest p-4 rounded-xl shadow-sm flex flex-col gap-3 mt-2">
-  <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">login</span><h2 class="font-headline-sm text-headline-sm text-on-surface">Sign in</h2></div>
+  <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">login</span><h2 class="font-headline-sm text-headline-sm text-on-surface" data-i18n="signin">Sign in</h2></div>
   <div class="flex flex-col gap-1.5"><label class="font-label-sm text-on-surface-variant" for="loginEmail">Email or phone</label><input id="loginEmail" class="h-12 bg-surface-container-low rounded-lg px-3 font-body-md focus:outline-none" placeholder="Email or phone number"/></div>
   <div class="flex flex-col gap-1.5"><label class="font-label-sm text-on-surface-variant" for="loginPassword">Password</label><input id="loginPassword" type="password" class="h-12 bg-surface-container-low rounded-lg px-3 font-body-md focus:outline-none" placeholder="Password"/></div>
   <p id="loginStatus" class="hidden font-body-sm rounded-lg p-3"></p>
-  <button id="loginBtn" type="button" class="w-full h-12 rounded-xl bg-primary text-on-primary font-label-lg flex items-center justify-center gap-2">Sign in</button>
+  <button id="loginBtn" type="button" class="w-full h-12 rounded-xl bg-primary text-on-primary font-label-lg flex items-center justify-center gap-2" data-i18n="signin">Sign in</button>
 </section>
 </div>
 </div>
@@ -360,9 +360,12 @@
       langDropdown.classList.add('hidden');
     }
   });
+  if (typeof rcApplyI18n === 'function') rcApplyI18n(typeof rcLang==='function'?rcLang():'en');
 
   function selectTopLang(name, code) {
     activeLangLabel.textContent = code;
+    const map = {ENG:'en',SWA:'sw',SOM:'so',ORM:'om',ARA:'ar'};
+    if (typeof rcSetLang === 'function') rcSetLang(map[code]||'en');
     langDropdown.classList.add('hidden');
   }
 
@@ -412,10 +415,10 @@
       const icon = pill.querySelector('.material-symbols-outlined');
       if (icon) icon.classList.add('hidden');
     });
-
     selectedBtn.className = "lang-pill py-2.5 px-3 rounded-lg text-left font-label-md text-label-md flex items-center justify-between bg-primary-fixed/50 text-on-primary-fixed font-bold transition-all";
     const selectedIcon = selectedBtn.querySelector('.material-symbols-outlined');
     if (selectedIcon) selectedIcon.classList.remove('hidden');
+    if (selectedBtn.dataset.lang && typeof rcSetLang === 'function') rcSetLang(selectedBtn.dataset.lang);
   }
 
   // Interest tags toggle
@@ -455,9 +458,8 @@
     return r ? r.value : 'refugee';
   }
   function selectedLang() {
-    const active = document.querySelector('#prefLanguages .lang-pill.bg-primary-fixed\\/50 span');
-    const map = {'English':'en','Kiswahili':'sw','Somali (Soomaali)':'so','Oromo (Afaan Oromoo)':'om','Arabic (العربية)':'ar','French (Français)':'fr'};
-    return map[active?.textContent?.trim()] || 'en';
+    const active = document.querySelector('#prefLanguages .lang-pill[data-lang].bg-primary-fixed\\/50') || document.querySelector('#prefLanguages .lang-pill.bg-primary-fixed\\/50');
+    return active?.dataset?.lang || (typeof rcLang==='function'?rcLang():'en');
   }
 
   async function submitOnboarding() {
@@ -511,7 +513,7 @@
       showAuthStatus(err.message || 'Could not connect to server.');
       btn.disabled = false;
       btn.classList.remove('opacity-70');
-      btn.innerHTML = '<span>Complete Setup &amp; Explore Opportunities</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span>';
+      btn.innerHTML = '<span data-i18n="register">Complete Setup &amp; Explore Opportunities</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span>';
     }
   }
 
@@ -537,4 +539,6 @@
     } catch(e){ status.textContent=e.message; status.className='font-body-sm rounded-lg p-3 bg-error-container text-on-error-container'; }
     finally { btn.disabled=false; btn.textContent='Sign in'; }
   });
-</script></main></body></html>
+</script></main><script src="/assets/js/i18n.js"></script>
+<script src="/assets/js/main.js"></script>
+</body></html>

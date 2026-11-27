@@ -37,5 +37,13 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.querySelectorAll('[data-auth-action="logout"]').forEach(el => el.addEventListener('click', (e)=>{e.preventDefault(); RC.logout();}));
   const navAuthCta = document.getElementById('navAuthCta');
-  if (navAuthCta && user) { navAuthCta.textContent = 'Dashboard'; navAuthCta.href = '/profile'; }
+  const lang = rcLang();
+  if (typeof rcApplyI18n === 'function') rcApplyI18n(lang);
+  if (navAuthCta && user) { navAuthCta.textContent = rcT('nav_dashboard'); navAuthCta.href = '/profile'; }
+  document.querySelectorAll('[data-lang-code]').forEach(btn => btn.addEventListener('click', ()=> {
+    const code = btn.dataset.langCode;
+    const map = {ENG:'en',SWA:'sw',SOM:'so',ORM:'om',ARA:'ar'};
+    rcSetLang(map[code]||'en');
+  }));
+  document.querySelectorAll('.lang-pill[data-lang]').forEach(btn => btn.addEventListener('click', ()=> rcSetLang(btn.dataset.lang)));
 });

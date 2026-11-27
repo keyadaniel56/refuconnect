@@ -26,6 +26,7 @@ func Register(r *gin.Engine, cfg *config.Config, db *gorm.DB) {
 	v1 := r.Group("/api/v1")
 	{
 		v1.GET("/meta/bootstrap", health.Bootstrap)
+		v1.GET("/meta/translations", health.Translations)
 
 		authGroup := v1.Group("/auth")
 		{

@@ -22,6 +22,7 @@
       <span class="font-headline-sm text-headline-sm text-primary leading-none">RefuConnect</span>
     </a>
     <div class="flex items-center gap-2">
+      <div class="relative"><button id="langMenuBtn" aria-label="Change Language" class="min-h-[44px] px-2.5 inline-flex items-center justify-center rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm" type="button"><span class="material-symbols-outlined text-[16px] mr-1">translate</span><span id="activeLangLabel">ENG</span></button><div id="langDropdown" class="hidden absolute right-0 mt-2 w-36 bg-surface-container-lowest rounded-xl shadow-md border border-outline-variant/30 py-1.5 z-30"><button data-lang-code="ENG" class="w-full text-left px-3 py-2 text-label-md hover:bg-surface-container-low">English</button><button data-lang-code="SWA" class="w-full text-left px-3 py-2 text-label-md hover:bg-surface-container-low">Kiswahili</button><button data-lang-code="SOM" class="w-full text-left px-3 py-2 text-label-md hover:bg-surface-container-low">Somali</button><button data-lang-code="ORM" class="w-full text-left px-3 py-2 text-label-md hover:bg-surface-container-low">Oromo</button><button data-lang-code="ARA" class="w-full text-left px-3 py-2 text-label-md hover:bg-surface-container-low">Arabic</button></div></div>
       <a href="/auth" class="min-h-[44px] px-3 inline-flex items-center rounded-full bg-surface-container text-on-surface font-label-sm"><span class="material-symbols-outlined text-[16px] mr-1">edit</span>Edit</a>
       <button data-auth-action="logout" aria-label="Logout" class="min-h-[44px] min-w-[44px] rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center"><span class="material-symbols-outlined">logout</span></button>
     </div>
@@ -91,12 +92,13 @@
 
 <nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_10px_rgba(0,0,0,0.04)]">
   <div class="h-16 px-space-xs grid grid-cols-4 items-center">
-    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="/services"><span class="material-symbols-outlined text-[22px]">medical_services</span><span class="font-label-sm text-label-sm">Services</span></a>
-    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="/opportunities"><span class="material-symbols-outlined text-[22px]">work</span><span class="font-label-sm text-label-sm">Opportunities</span></a>
-    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="/education"><span class="material-symbols-outlined text-[22px]">school</span><span class="font-label-sm text-label-sm">Education</span></a>
-    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="/community"><span class="material-symbols-outlined text-[22px]">groups</span><span class="font-label-sm text-label-sm">Community</span></a>
+    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="/services"><span class="material-symbols-outlined text-[22px]">medical_services</span><span class="font-label-sm text-label-sm" data-i18n="services">Services</span></a>
+    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="/opportunities"><span class="material-symbols-outlined text-[22px]">work</span><span class="font-label-sm text-label-sm" data-i18n="opportunities">Opportunities</span></a>
+    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="/education"><span class="material-symbols-outlined text-[22px]">school</span><span class="font-label-sm text-label-sm" data-i18n="education">Education</span></a>
+    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="/community"><span class="material-symbols-outlined text-[22px]">groups</span><span class="font-label-sm text-label-sm" data-i18n="community">Community</span></a>
   </div>
 </nav>
+<script src="/assets/js/i18n.js"></script>
 <script src="/assets/js/main.js"></script>
 </body>
 </html>

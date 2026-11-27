@@ -30,7 +30,7 @@
       </a>
     </div>
     <div class="flex items-center gap-space-xs">
-      <button aria-label="Change Language" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center px-2 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm" type="button"><span class="material-symbols-outlined text-[16px] mr-1">translate</span><span>ENG</span></button>
+      <div class="relative"><button id="langMenuBtn" aria-label="Change Language" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center px-2 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm" type="button"><span class="material-symbols-outlined text-[16px] mr-1">translate</span><span id="activeLangLabel">ENG</span></button><div id="langDropdown" class="hidden absolute right-0 mt-2 w-36 bg-surface-container-lowest rounded-xl shadow-md border border-outline-variant/30 py-1.5 z-30"><button data-lang-code="ENG" class="w-full text-left px-3 py-2 text-label-md hover:bg-surface-container-low">English</button><button data-lang-code="SWA" class="w-full text-left px-3 py-2 text-label-md hover:bg-surface-container-low">Kiswahili</button><button data-lang-code="SOM" class="w-full text-left px-3 py-2 text-label-md hover:bg-surface-container-low">Somali</button><button data-lang-code="ORM" class="w-full text-left px-3 py-2 text-label-md hover:bg-surface-container-low">Oromo</button><button data-lang-code="ARA" class="w-full text-left px-3 py-2 text-label-md hover:bg-surface-container-low">Arabic</button></div></div>
       <a href="tel:0800720062" aria-label="Emergency SOS Helpline" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-error-container text-on-error-container"><span class="material-symbols-outlined text-[20px]">sos</span></a>
       <a href="/profile" aria-label="Profile" class="flex items-center justify-center"><div class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-label-sm" data-user-initials>AK</div></a>
     </div>
@@ -130,12 +130,13 @@
 
 <nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_10px_rgba(0,0,0,0.04)]">
   <div class="h-16 px-space-xs grid grid-cols-4 items-center">
-    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="/services"><span class="material-symbols-outlined text-[22px]">medical_services</span><span class="font-label-sm text-label-sm">Services</span></a>
-    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="/opportunities"><span class="material-symbols-outlined text-[22px]">work</span><span class="font-label-sm text-label-sm">Opportunities</span></a>
-    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="/education"><span class="material-symbols-outlined text-[22px]">school</span><span class="font-label-sm text-label-sm">Education</span></a>
-    <a aria-current="page" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 transition-colors text-primary font-bold" href="/community"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1">groups</span><span class="font-label-sm text-label-sm">Community</span></a>
+    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="/services"><span class="material-symbols-outlined text-[22px]">medical_services</span><span class="font-label-sm text-label-sm" data-i18n="services">Services</span></a>
+    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="/opportunities"><span class="material-symbols-outlined text-[22px]">work</span><span class="font-label-sm text-label-sm" data-i18n="opportunities">Opportunities</span></a>
+    <a class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="/education"><span class="material-symbols-outlined text-[22px]">school</span><span class="font-label-sm text-label-sm" data-i18n="education">Education</span></a>
+    <a aria-current="page" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 transition-colors text-primary font-bold" href="/community"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1">groups</span><span class="font-label-sm text-label-sm" data-i18n="community">Community</span></a>
   </div>
 </nav>
+<script src="/assets/js/i18n.js"></script>
 <script src="/assets/js/main.js"></script>
 </body>
 </html>
