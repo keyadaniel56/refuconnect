@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_blank" name="shell-type"/><title>RefuConnect — Create Account</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script>
+<script src="./assets/js/tailwind-config.js"></script>
+<link rel="stylesheet" href="./assets/css/app.css"/></head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen pt-safe pb-safe"><main class="flex flex-col relative w-full bg-surface min-h-screen"><div class="flex flex-col w-full pb-8">
+<!-- Top App Navigation & Language Switcher -->
+<div class="px-margin-mobile pt-3 pb-2 flex flex-col gap-3 bg-surface">
+<div class="flex items-center justify-between">
+<a aria-label="Back to home" href="./index.html" class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</a>
+<!-- Brand Mark Pill -->
+<div class="flex items-center gap-1.5 px-3 py-1.5 bg-primary-fixed/40 rounded-full text-on-primary-fixed">
+<span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">hub</span>
+<span class="font-label-md text-label-md font-bold tracking-tight">RefuConnect</span>
+</div>
+<!-- Quick Language Dropdown Toggle -->
+<div class="relative">
+<button class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm shadow-sm active:scale-95 transition-transform" id="langMenuBtn" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">translate</span>
+<span id="activeLangLabel">ENG</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</button>
+<!-- Modal / Dropdown Layer -->
+<div class="hidden absolute right-0 mt-2 w-36 bg-surface-container-lowest rounded-xl shadow-md py-1.5 z-30" id="langDropdown">
+<button class="w-full text-left px-3 py-2 text-label-md font-label-md text-on-surface hover:bg-surface-container-low flex items-center justify-between" onclick="selectTopLang('English', 'ENG')" type="button">
+            English <span class="material-symbols-outlined text-[16px] text-primary">check</span>
+</button>
+<button class="w-full text-left px-3 py-2 text-label-md font-label-md text-on-surface hover:bg-surface-container-low" onclick="selectTopLang('Kiswahili', 'SWA')" type="button">
+            Kiswahili
+          </button>
+<button class="w-full text-left px-3 py-2 text-label-md font-label-md text-on-surface hover:bg-surface-container-low" onclick="selectTopLang('Somali', 'SOM')" type="button">
+            Soomaali
+          </button>
+<button class="w-full text-left px-3 py-2 text-label-md font-label-md text-on-surface hover:bg-surface-container-low" onclick="selectTopLang('Arabic', 'ARA')" type="button">
+            العربية
+          </button>
+</div>
+</div>
+</div>
+<!-- Onboarding Step Indicator Card -->
+<div class="bg-surface-container-lowest p-3 rounded-xl shadow-sm flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span class="font-bold tracking-wider uppercase text-primary">Step 1 of 3</span>
+<span>Community &amp; Location</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-300" style="width: 33.3%;"></div>
+</div>
+</div>
+</div>
+<!-- Hero Header Greeting -->
+<div class="px-margin-mobile pt-2 pb-4">
+<div class="relative overflow-hidden bg-primary rounded-xl p-4 text-on-primary shadow-sm">
+<div class="absolute -right-4 -bottom-6 w-24 h-24 bg-primary-container/40 rounded-full blur-xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col gap-1">
+<div class="inline-flex items-center gap-1.5 bg-primary-fixed text-on-primary-fixed px-2.5 py-0.5 rounded-full w-max">
+<span class="material-symbols-outlined text-[14px]">format_image_left</span>
+<span class="font-label-sm text-label-sm font-semibold">Zero-Barrier &amp; Privacy Safe</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile pt-1">Welcome to RefuConnect</h1>
+<p class="font-body-sm text-body-sm text-on-primary/90 leading-snug">
+          Your verified bridge to opportunities, education, and humanitarian services across Kakuma &amp; Kalobeyei. No physical paperwork required.
+        </p>
+</div>
+</div>
+</div>
+<!-- Form Stack -->
+<div class="px-margin-mobile flex flex-col gap-5">
+<!-- 1. Primary Identity Setup -->
+<section class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">badge</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Stay Notified</h2>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">SMS / Alerts</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Receive free SMS when food vouchers, emergency alerts, or scholarship deadlines open for your zone.
+      </p>
+<!-- Phone vs Email Toggle Switch -->
+<div class="grid grid-cols-2 p-1 bg-surface-container rounded-lg">
+<button class="py-2 text-center rounded font-label-md text-label-md transition-all bg-surface-container-lowest text-primary shadow-sm font-bold" id="tabPhone" onclick="switchContactTab('phone')" type="button">
+          Safaricom / Airtel SMS
+        </button>
+<button class="py-2 text-center rounded font-label-md text-label-md transition-all text-on-surface-variant" id="tabEmail" onclick="switchContactTab('email')" type="button">
+          Email Address
+        </button>
+</div>
+<!-- Phone Field -->
+<div class="flex flex-col gap-1.5" id="phoneInputBlock">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="phoneNumber">Kenyan Mobile Number</label>
+<div class="flex items-center h-12 bg-surface-container-low rounded-lg px-3 gap-2 focus-within:bg-surface-container-lowest focus-within:shadow-sm transition-all">
+<span class="font-label-md text-label-md font-semibold text-on-surface-variant">🇰🇪 +254</span>
+<div class="h-5 w-px bg-outline-variant"></div>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface focus:outline-none placeholder:text-outline" id="phoneNumber" inputmode="numeric" placeholder="712 345 678" type="tel"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant/80 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary">bolt</span> Works without mobile internet or airtime balance.
+        </span>
+</div>
+<!-- Email Field (Hidden Initially) -->
+<div class="hidden flex flex-col gap-1.5" id="emailInputBlock">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="emailAddress">Email Address</label>
+<div class="flex items-center h-12 bg-surface-container-low rounded-lg px-3 gap-2 focus-within:bg-surface-container-lowest focus-within:shadow-sm transition-all">
+<span class="material-symbols-outlined text-outline text-[18px]">mail</span>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface focus:outline-none placeholder:text-outline" id="emailAddress" placeholder="name@example.org" type="email"/>
+</div>
+</div>
+<!-- Skip / Anonymous Mode Link -->
+<a href="./index.html#pillars" class="w-full py-1.5 text-center font-label-md text-label-md text-primary hover:text-primary-container transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">visibility_off</span>
+        Browse anonymously without phone or email
+      </a>
+</section>
+<!-- 2. Profile Group Selector -->
+<section class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">groups</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Community Affiliation</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Customizes program qualifications such as livelihood stipends or local youth grants.
+      </p>
+<div class="flex flex-col gap-2">
+<!-- Option 1: Refugee (Default) -->
+<label class="group relative flex items-center justify-between p-3 rounded-lg bg-surface-container-low cursor-pointer transition-all hover:bg-surface-container active:scale-[0.99]">
+<div class="flex items-center gap-3">
+<input checked="" class="w-4 h-4 accent-primary" name="userRole" type="radio" value="refugee"/>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Refugee or Asylum Seeker</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Kakuma 1-4 or Kalobeyei resident</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">how_to_reg</span>
+</label>
+<!-- Option 2: Host Community -->
+<label class="group relative flex items-center justify-between p-3 rounded-lg bg-surface-container-low cursor-pointer transition-all hover:bg-surface-container active:scale-[0.99]">
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 accent-primary" name="userRole" type="radio" value="host"/>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Host Community (Turkana West)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Kakuma Town, Lopur, Pelekech, etc.</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">handshake</span>
+</label>
+<!-- Option 3: Youth Leader / Mobilizer -->
+<label class="group relative flex items-center justify-between p-3 rounded-lg bg-surface-container-low cursor-pointer transition-all hover:bg-surface-container active:scale-[0.99]">
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 accent-primary" name="userRole" type="radio" value="mobilizer"/>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Community Mobilizer / Caseworker</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Assisting others with opportunity enrollment</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">campaign</span>
+</label>
+<!-- Option 4: NGO Rep -->
+<label class="group relative flex items-center justify-between p-3 rounded-lg bg-surface-container-low cursor-pointer transition-all hover:bg-surface-container active:scale-[0.99]">
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 accent-primary" name="userRole" type="radio" value="ngo"/>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">NGO / Service Partner Agency</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">UNHCR, LWF, DRC, WFP, Peace Winds, etc.</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">domain</span>
+</label>
+</div>
+</section>
+<!-- 3. Kakuma Location Zone Selector -->
+<section class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">pin_drop</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Your Camp Location</h2>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Walking distance filter</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Select where you live to prioritize nearby distribution centers, health posts, and hubs.
+      </p>
+<!-- Zone Chips Layout -->
+<div class="flex flex-wrap gap-2 pt-1" id="locationChips">
+<button class="location-chip h-10 px-3.5 rounded-full font-label-md text-label-md flex items-center gap-1.5 bg-primary text-on-primary shadow-sm transition-all" data-active="true" onclick="toggleZone(this)" type="button">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>Kakuma 1</span>
+<span class="font-label-sm text-[10px] opacity-80">(Hong Kong, Franco)</span>
+</button>
+<button class="location-chip h-10 px-3.5 rounded-full font-label-md text-label-md flex items-center gap-1.5 bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" data-active="false" onclick="toggleZone(this)" type="button">
+<span class="material-symbols-outlined text-[16px] hidden">check</span>
+<span>Kakuma 2</span>
+</button>
+<button class="location-chip h-10 px-3.5 rounded-full font-label-md text-label-md flex items-center gap-1.5 bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" data-active="false" onclick="toggleZone(this)" type="button">
+<span class="material-symbols-outlined text-[16px] hidden">check</span>
+<span>Kakuma 3</span>
+</button>
+<button class="location-chip h-10 px-3.5 rounded-full font-label-md text-label-md flex items-center gap-1.5 bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" data-active="false" onclick="toggleZone(this)" type="button">
+<span class="material-symbols-outlined text-[16px] hidden">check</span>
+<span>Kakuma 4</span>
+</button>
+<button class="location-chip h-10 px-3.5 rounded-full font-label-md text-label-md flex items-center gap-1.5 bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" data-active="false" onclick="toggleZone(this)" type="button">
+<span class="material-symbols-outlined text-[16px] hidden">check</span>
+<span>Kalobeyei Village 1</span>
+</button>
+<button class="location-chip h-10 px-3.5 rounded-full font-label-md text-label-md flex items-center gap-1.5 bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" data-active="false" onclick="toggleZone(this)" type="button">
+<span class="material-symbols-outlined text-[16px] hidden">check</span>
+<span>Kalobeyei Village 2 &amp; 3</span>
+</button>
+<button class="location-chip h-10 px-3.5 rounded-full font-label-md text-label-md flex items-center gap-1.5 bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" data-active="false" onclick="toggleZone(this)" type="button">
+<span class="material-symbols-outlined text-[16px] hidden">check</span>
+<span>Kakuma Town (Host Area)</span>
+</button>
+</div>
+</section>
+<!-- 4. Preferred Language Selector -->
+<section class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">language</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Preferred Content Language</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Opportunity summaries will appear translated into your preferred tongue.
+      </p>
+<div class="grid grid-cols-2 gap-2" id="prefLanguages">
+<button class="lang-pill py-2.5 px-3 rounded-lg text-left font-label-md text-label-md flex items-center justify-between bg-primary-fixed/50 text-on-primary-fixed font-bold transition-all" onclick="selectPrefLang(this)" type="button">
+<span>English</span>
+<span class="material-symbols-outlined text-[16px] text-primary">done</span>
+</button>
+<button class="lang-pill py-2.5 px-3 rounded-lg text-left font-label-md text-label-md flex items-center justify-between bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" onclick="selectPrefLang(this)" type="button">
+<span>Kiswahili</span>
+<span class="material-symbols-outlined text-[16px] text-primary hidden">done</span>
+</button>
+<button class="lang-pill py-2.5 px-3 rounded-lg text-left font-label-md text-label-md flex items-center justify-between bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" onclick="selectPrefLang(this)" type="button">
+<span>Somali (Soomaali)</span>
+<span class="material-symbols-outlined text-[16px] text-primary hidden">done</span>
+</button>
+<button class="lang-pill py-2.5 px-3 rounded-lg text-left font-label-md text-label-md flex items-center justify-between bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" onclick="selectPrefLang(this)" type="button">
+<span>Oromo (Afaan Oromoo)</span>
+<span class="material-symbols-outlined text-[16px] text-primary hidden">done</span>
+</button>
+<button class="lang-pill py-2.5 px-3 rounded-lg text-left font-label-md text-label-md flex items-center justify-between bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" onclick="selectPrefLang(this)" type="button">
+<span>Arabic (العربية)</span>
+<span class="material-symbols-outlined text-[16px] text-primary hidden">done</span>
+</button>
+<button class="lang-pill py-2.5 px-3 rounded-lg text-left font-label-md text-label-md flex items-center justify-between bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" onclick="selectPrefLang(this)" type="button">
+<span>French (Français)</span>
+<span class="material-symbols-outlined text-[16px] text-primary hidden">done</span>
+</button>
+</div>
+</section>
+<!-- 5. Primary Interests (Multi-select) -->
+<section class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">stars</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Opportunities You Care About</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Choose 1 or more</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="interest-pill h-10 px-3.5 rounded-full font-label-md text-label-md flex items-center gap-2 bg-primary-fixed/40 text-on-primary-fixed font-semibold transition-all" onclick="toggleInterest(this)" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">school</span>
+<span>Scholarships &amp; Higher Ed</span>
+<span class="material-symbols-outlined text-[14px]">check</span>
+</button>
+<button class="interest-pill h-10 px-3.5 rounded-full font-label-md text-label-md flex items-center gap-2 bg-primary-fixed/40 text-on-primary-fixed font-semibold transition-all" onclick="toggleInterest(this)" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">computer</span>
+<span>Remote Online Work</span>
+<span class="material-symbols-outlined text-[14px]">check</span>
+</button>
+<button class="interest-pill h-10 px-3.5 rounded-full font-label-md text-label-md flex items-center gap-2 bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" onclick="toggleInterest(this)" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">local_hospital</span>
+<span>Health &amp; Maternity Clinics</span>
+<span class="material-symbols-outlined text-[14px] hidden">check</span>
+</button>
+<button class="interest-pill h-10 px-3.5 rounded-full font-label-md text-label-md flex items-center gap-2 bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" onclick="toggleInterest(this)" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">inventory_2</span>
+<span>Food Distribution (WFP)</span>
+<span class="material-symbols-outlined text-[14px] hidden">check</span>
+</button>
+<button class="interest-pill h-10 px-3.5 rounded-full font-label-md text-label-md flex items-center gap-2 bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" onclick="toggleInterest(this)" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">construction</span>
+<span>Vocational Training</span>
+<span class="material-symbols-outlined text-[14px] hidden">check</span>
+</button>
+<button class="interest-pill h-10 px-3.5 rounded-full font-label-md text-label-md flex items-center gap-2 bg-surface-container text-on-surface hover:bg-surface-container-high transition-all" onclick="toggleInterest(this)" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">gavel</span>
+<span>Legal Aid &amp; Documentation</span>
+<span class="material-symbols-outlined text-[14px] hidden">check</span>
+</button>
+</div>
+</section>
+<!-- Dignified Privacy & Protection Guarantee Box -->
+<div class="bg-surface-container-high/60 rounded-xl p-4 flex gap-3 text-on-surface">
+<div class="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-fixed text-[20px]" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-label-lg text-label-lg font-bold text-on-surface">Strict Refugee Data Protection Guarantee</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          RefuConnect never collects biometric scans, ration book barcodes, or confidential protection case files. We follow UNHCR Humanitarian Data Principles: all data remains strictly encrypted on local Kenyan servers and is never commercialized.
+        </p>
+</div>
+</div>
+<!-- Call to Actions -->
+<div class="flex flex-col gap-2.5 pt-2">
+<button class="w-full h-12 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-transform" id="submitOnboardingBtn" type="button">
+<span>Complete Setup &amp; Explore Opportunities</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<a href="./index.html#pillars" class="w-full h-11 rounded-xl bg-transparent text-primary hover:bg-surface-container font-label-md text-label-md flex items-center justify-center gap-1 transition-colors">
+<span>Skip for now (Browse Services Directly)</span>
+</a>
+</div>
+</div>
+</div>
+<script>
+  // Top Language Dropdown Toggle
+  const langMenuBtn = document.getElementById('langMenuBtn');
+  const langDropdown = document.getElementById('langDropdown');
+  const activeLangLabel = document.getElementById('activeLangLabel');
+
+  langMenuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    langDropdown.classList.toggle('hidden');
+  });
+
+  document.addEventListener('click', () => {
+    if (!langDropdown.classList.contains('hidden')) {
+      langDropdown.classList.add('hidden');
+    }
+  });
+
+  function selectTopLang(name, code) {
+    activeLangLabel.textContent = code;
+    langDropdown.classList.add('hidden');
+  }
+
+  // Switch Phone / Email input tabs
+  function switchContactTab(type) {
+    const tabPhone = document.getElementById('tabPhone');
+    const tabEmail = document.getElementById('tabEmail');
+    const phoneInputBlock = document.getElementById('phoneInputBlock');
+    const emailInputBlock = document.getElementById('emailInputBlock');
+
+    if (type === 'phone') {
+      tabPhone.className = "py-2 text-center rounded font-label-md text-label-md transition-all bg-surface-container-lowest text-primary shadow-sm font-bold";
+      tabEmail.className = "py-2 text-center rounded font-label-md text-label-md transition-all text-on-surface-variant";
+      phoneInputBlock.classList.remove('hidden');
+      emailInputBlock.classList.add('hidden');
+    } else {
+      tabEmail.className = "py-2 text-center rounded font-label-md text-label-md transition-all bg-surface-container-lowest text-primary shadow-sm font-bold";
+      tabPhone.className = "py-2 text-center rounded font-label-md text-label-md transition-all text-on-surface-variant";
+      emailInputBlock.classList.remove('hidden');
+      phoneInputBlock.classList.add('hidden');
+    }
+  }
+
+  // Location zone selector chips
+  function toggleZone(btn) {
+    const isActive = btn.getAttribute('data-active') === 'true';
+    const checkIcon = btn.querySelector('.material-symbols-outlined');
+
+    if (isActive) {
+      btn.setAttribute('data-active', 'false');
+      btn.classList.remove('bg-primary', 'text-on-primary');
+      btn.classList.add('bg-surface-container', 'text-on-surface');
+      if (checkIcon) checkIcon.classList.add('hidden');
+    } else {
+      btn.setAttribute('data-active', 'true');
+      btn.classList.add('bg-primary', 'text-on-primary');
+      btn.classList.remove('bg-surface-container', 'text-on-surface');
+      if (checkIcon) checkIcon.classList.remove('hidden');
+    }
+  }
+
+  // Language pill selector
+  function selectPrefLang(selectedBtn) {
+    const allLangs = document.querySelectorAll('#prefLanguages .lang-pill');
+    allLangs.forEach(pill => {
+      pill.className = "lang-pill py-2.5 px-3 rounded-lg text-left font-label-md text-label-md flex items-center justify-between bg-surface-container text-on-surface hover:bg-surface-container-high transition-all";
+      const icon = pill.querySelector('.material-symbols-outlined');
+      if (icon) icon.classList.add('hidden');
+    });
+
+    selectedBtn.className = "lang-pill py-2.5 px-3 rounded-lg text-left font-label-md text-label-md flex items-center justify-between bg-primary-fixed/50 text-on-primary-fixed font-bold transition-all";
+    const selectedIcon = selectedBtn.querySelector('.material-symbols-outlined');
+    if (selectedIcon) selectedIcon.classList.remove('hidden');
+  }
+
+  // Interest tags toggle
+  function toggleInterest(pill) {
+    const isSelected = pill.classList.contains('bg-primary-fixed/40');
+    const checkmark = pill.querySelector('.material-symbols-outlined:last-child');
+    const leadingIcon = pill.querySelector('.material-symbols-outlined:first-child');
+
+    if (isSelected) {
+      pill.classList.remove('bg-primary-fixed/40', 'text-on-primary-fixed', 'font-semibold');
+      pill.classList.add('bg-surface-container', 'text-on-surface');
+      if (leadingIcon) {
+        leadingIcon.classList.remove('text-primary');
+        leadingIcon.classList.add('text-on-surface-variant');
+      }
+      if (checkmark) checkmark.classList.add('hidden');
+    } else {
+      pill.classList.add('bg-primary-fixed/40', 'text-on-primary-fixed', 'font-semibold');
+      pill.classList.remove('bg-surface-container', 'text-on-surface');
+      if (leadingIcon) {
+        leadingIcon.classList.add('text-primary');
+        leadingIcon.classList.remove('text-on-surface-variant');
+      }
+      if (checkmark) checkmark.classList.remove('hidden');
+    }
+  }
+
+  // Button micro-delight feedback
+  document.getElementById('submitOnboardingBtn').addEventListener('click', function() {
+    this.classList.add('scale-95');
+    setTimeout(() => {
+      this.classList.remove('scale-95');
+      this.innerHTML = '<span class="material-symbols-outlined text-[20px]">check_circle</span> <span>Welcome to RefuConnect!</span>';
+      this.classList.replace('bg-primary', 'bg-primary-container');
+      setTimeout(() => { window.location.href = "./index.html"; }, 700);
+    }, 180);
+  });
+</script></main></body></html>
