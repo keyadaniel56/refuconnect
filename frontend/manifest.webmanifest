@@ -1,0 +1,10 @@
+{
+  "name": "RefuConnect",
+  "short_name": "RefuConnect",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf8ff",
+  "theme_color": "#00685f",
+  "description": "Connecting refugees to verified services, opportunities, and support.",
+  "icons": []
+}
